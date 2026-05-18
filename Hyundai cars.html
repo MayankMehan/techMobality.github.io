@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hyundai Cars</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+body {
+    background: #f1f3f6;
+    font-family: Arial, sans-serif;
+}
+
+.header {
+    background: #154ea3;
+    color: white;
+    text-align: center;
+    padding: 70px 20px 60px;
+}
+
+.header h1 {
+    font-size: 42px;
+    font-weight: 700;
+}
+
+.header p {
+    margin-top: 10px;
+    font-size: 18px;
+}
+
+
+.search-box {
+    max-width: 550px;
+    margin: 25px auto 0;
+    position: relative;
+}
+
+.search-box input {
+    height: 50px;
+    border-radius: 10px;
+    padding-left: 45px;
+    border: none;
+}
+
+.search-box i {
+    position: absolute;
+    top: 50%;
+    left: 15px;
+    transform: translateY(-50%);
+    color: #666;
+}
+
+.section {
+    padding: 40px;
+}
+
+.count {
+    color: #154ea3;
+    margin-bottom: 25px;
+}
+
+@media (max-width: 768px) {
+
+    .header {
+        padding: 50px 15px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .header p {
+        font-size: 14px;
+    }
+
+    .search-box {
+        max-width: 100%;
+    }
+
+    .section {
+        padding: 20px;
+    }
+
+    .car-content {
+        padding: 12px;
+    }
+
+    .features {
+        font-size: 13px;
+    }
+
+    .btn-details {
+        font-size: 14px;
+        padding: 10px;
+    }
+}
+
+@media (min-width: 1200px) {
+    .section {
+        padding: 40px 100px;
+    }
+}
+
+.car-card {
+    border-radius: 15px;
+    overflow: hidden;
+    background: white;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    width: 100%;
+    max-width: 350px;
+}
+
+.car-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+.car-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+.car-content {
+    padding: 15px;
+}
+
+.car-title {
+    color: #154ea3;
+    font-weight: 800;
+    font-size: 18px;
+}
+
+.price {
+    color: #154ea3;
+    font-weight: 600;
+    margin-bottom: 10px;
+    padding-left: 8px;
+}
+
+.features-title {
+    font-weight: 600;
+    margin-top: 10px;
+    padding-left: 10px;
+    margin-bottom: 10px;
+    color: #6c757d;
+}
+
+.features {
+    list-style: none;
+    padding-left: 20px;
+    margin: 0;
+    font-size: 14px;
+    color: #6c757d;
+    line-height: 1.8;
+}
+
+.features li {
+    margin-bottom: 6px;
+}
+
+.btn-details {
+    width: 100%;
+    background: #154ea3;
+    color: white;
+    border: none;
+    padding: 12px;
+    font-weight: 600;
+    position: relative;
+    transition: all 0.4s ease;
+    border-radius: 0;
+}
+
+.btn-details:hover {
+    background: #0d3c85;
+}
+
+.btn-details:hover {
+    background: #0d3c85;
+    border-radius: 50px 50px 0 0;
+    transform: translateY(-20px);
+}
+</style>
+</head>
+
+<body>
+
+
+<div class="header">
+    <h1>Hyundai Showroom</h1>
+    <p>Discover the perfect Hyundai vehicle for you</p>
+
+    <div class="search-box">
+        <i class="fas fa-search"></i>
+        <input type="text" id="searchInput" class="form-control" placeholder="Search by car name...">
+    </div>
+</div>
+
+
+<div class="section">
+    <p class="count" id="carCount">3 Cars Found</p>
+
+    <div class="row g-4" id="carContainer"></div>
+</div>
+
+<script>
+const cars = [
+{
+    name: "Hyundai Alcazar",
+    price: "₹16,99,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "2.0L MPi Petrol",
+        "6/7 Seater Options",
+        "10.25\" Touchscreen",
+        "Ventilated Seats",
+        "360 Degree Camera"
+    ]
+},
+{
+    name: "Hyundai Aura",
+    price: "₹6,49,000",
+    img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70",
+    features: [
+        "1.2L Kappa Petrol",
+        "Wireless Charging",
+        "8\" Touchscreen",
+        "Rear Parking Camera",
+        "Projector Headlamps"
+    ]
+},
+{
+    name: "Hyundai Creta",
+    price: "₹10,99,000",
+    img: "https://images.unsplash.com/photo-1549924231-f129b911e442",
+    features: [
+        "1.5L Turbo Petrol Engine",
+        "Panoramic Sunroof",
+        "10.25\" Touchscreen",
+        "Wireless Charging",
+        "6 Airbags"
+    ]
+},
+{
+    name: "Hyundai Exter",
+    price: "₹5,99,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "1.2L Kappa Petrol",
+        "Dashcam with Dual Camera",
+        "Electric Sunroof",
+        "Rear AC Vents",
+        "LED DRLs"
+    ]
+},
+{
+    name: "Hyundai Grand i10 NIOS",
+    price: "₹5,49,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "1.2L Kappa Petrol",
+        "Wireless Charging",
+        "8 Touchscreen",
+        "Rear AC Vents",
+        "Smart Key",
+    ]
+},
+{
+    name: "Hyundai i20",
+    price: "₹6,99,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "1.2L Kappa Petrol",
+        "Wireless Phone Charger",
+        "10.25 Touchscreen",
+        "Projector Fog Lamps",
+        "Electric Sunroof"
+    ]
+},
+{
+    name: "Hyundai Ioniq 5",
+    price: "₹44,99,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "Electric Motor 217 hp",
+        "500+ km Range",
+        "V2L Function",
+        "Dual Panoramic Sunroof",
+        "ADAS Level 2"
+    ]
+},
+{
+    name: "Hyundai Kona Electric",
+    price: "₹23,99,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "Electric Motor 136 PS",
+        "452 km Range",
+        "10.25\" Touchscreen",
+        "Regenerative Braking",
+        "LED Headlamps"
+    ]
+},
+{
+    name: "Hyundai Palisade",
+    price: "₹39,99,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "Premium Audio System",
+        "8/9 Seater Options",
+        "12.3 Digital Cluster",
+        "Nappa Leather Seats",
+        "Premium Audio System"
+    ]
+},
+{
+    name: "Hyundai Tucson",
+    price: "₹29,99,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "2.0L Petrol Engine",
+        "ADAS Level 2",
+        "Panoramic Sunroof",
+        "Dual Zone Climate Control",
+        "Wireless Charging Pad"
+    ]
+},
+{
+    name: "Hyundai Venue",
+    price: "₹7,99,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "1.0L Turbo GDI Petrol",
+        "Connected Car Tech",
+        "8 Touchscreen",
+        "Cruise Control",
+        "Rear Parking Sensors"
+    ]
+},
+{
+    name: "Hyundai Verna",
+    price: "₹10,99,000",
+    img: "https://images.unsplash.com/photo-1617814076668-3b2c54e9b8b5",
+    features: [
+        "1.5L MPi Petrol Engine",
+        "Ventilated Front Seats",
+        "10.25 Digital Cluster",
+        "Smart Key with Push Button",
+        "LED Headlamps"
+    ]
+},
+
+];
+
+const container = document.getElementById("carContainer");
+const searchInput = document.getElementById("searchInput");
+const count = document.getElementById("carCount");
+
+function displayCars(data) {
+    container.innerHTML = "";
+
+    data.forEach(car => {
+        container.innerHTML += `
+        <div class="col-lg-4 col-md-6 col-sm-12 d-flex justify-content-center">
+            <div class="car-card">
+                <img src="${car.img}">
+                <div class="car-content">
+                    <div class="car-title">${car.name}</div>
+                    <div class="price">${car.price}</div>
+
+                    <div class="features-title">Key Features:</div>
+                    <ul class="features">
+                        ${car.features.map(f => `<li>${f}</li>`).join("")}
+                    </ul>
+                </div>
+                <button class="btn-details" onclick="openDetails('${car.name}')">
+                    View Details
+                </button>
+            </div>
+        </div>
+        `;
+    });
+
+    count.innerText = data.length + " Cars Found";
+}
+
+displayCars(cars);
+
+
+function openDetails(carName) {
+    window.location.href = "details.html?car=" + encodeURIComponent(carName);
+}
+
+
+searchInput.addEventListener("keyup", () => {
+    const value = searchInput.value.toLowerCase();
+
+    const filtered = cars.filter(car =>
+        car.name.toLowerCase().includes(value)
+    );
+
+    displayCars(filtered);
+});
+</script>
+
+</body>
+</html>

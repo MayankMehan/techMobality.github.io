@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Ferrari SF90 • 11 Scrolling Slides</title>
+<style>
+  :root{
+    --bg:#0c0c0f;
+    --panel:#1b1b21;
+    --panel-2:#222228;
+    --text:#e9eef5;
+    --muted:#b8c2cf;
+    --accent:#ff3b30; /* active dot / arrows */
+    --progress:#ff8a00;
+    --radius:18px;
+    --shadow:0 10px 30px rgba(0,0,0,.45);
+  }
+
+  /* Global reset */
+  *,*::before,*::after{box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    margin:0;
+    background: radial-gradient(1400px 800px at 0% -10%, #3a0f0f 0%, #0c0c0f 45%, #0c0c0f 100%);
+    color:var(--text);
+    font-family: system-ui,-apple-system,Segoe UI, Roboto, Inter, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji","Segoe UI Emoji", "Segoe UI Symbol";
+    overflow-y: scroll;
+    scroll-snap-type: y mandatory;
+  }
+
+  /* Sections (slides) */
+  section.slide{
+    min-height:100svh;
+    width:100%;
+    padding: clamp(18px, 3vw, 40px);
+    display:grid;
+    grid-template-columns: 1.1fr 1fr;
+    gap: clamp(22px, 3.6vw, 48px);
+    align-content:center;
+    scroll-snap-align:start;
+    position:relative;
+  }
+  /* darker variant background like your shots */
+  section.slide::after{
+    content:"";
+    position:absolute; inset:0;
+    pointer-events:none;
+    background: linear-gradient(140deg, rgba(255,255,255,0) 0%, rgba(0,0,0,0.4) 55%, rgba(0,0,0,0.65) 100%);
+    mix-blend-mode:normal;
+  }
+
+  /* Left column */
+  .left{position:relative; z-index:1; max-width:900px}
+  .icon{
+    width:86px; height:86px; border-radius:22px;
+    display:grid; place-items:center;
+    background:linear-gradient(135deg, #ff8a00, #ffd000);
+    box-shadow: var(--shadow);
+    margin-bottom: 26px;
+  }
+  .icon svg{width:46px; height:46px; filter:drop-shadow(0 2px 6px rgba(0,0,0,.25))}
+  h1.title{
+    font-size: clamp(42px, 8.2vw, 96px);
+    line-height: .95;
+    letter-spacing:.5px;
+    margin: 6px 0 12px;
+    font-weight: 800;
+  }
+  .subtitle{
+    font-size: clamp(18px, 2.1vw, 28px);
+    color:#d7dbe3;
+    opacity:.9;
+    margin: 0 0 22px;
+    font-weight: 500;
+  }
+  .desc{
+    font-size: clamp(15px, 1.35vw, 20px);
+    color:var(--muted);
+    max-width: 62ch;
+    line-height:1.7;
+  }
+
+  /* Primary CTA (slide 1) */
+  .cta{
+    display:inline-block;
+    background:#d7372a;
+    border:none; color:#fff; cursor:pointer;
+    padding:18px 28px; border-radius:999px;
+    font-weight:700; font-size:18px;
+    margin-top:28px;
+    transition: transform .15s ease, filter .15s ease, background .2s ease;
+    box-shadow: 0 12px 28px rgba(215,55,42,.35), inset 0 0 0 1px rgba(255,255,255,.06);
+  }
+  .cta:hover{transform: translateY(-1px); filter:brightness(1.05)}
+  .center-down{
+    position:absolute; left:50%; transform:translateX(-50%);
+    bottom:58px; z-index:2; opacity:.9;
+  }
+  .center-down svg{width:26px; height:26px}
+
+  /* Right column (spec cards) */
+  .right{position:relative; z-index:1; align-self:center}
+  .specs{display:grid; gap:16px; margin-top: 6px}
+  .spec {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 22px 26px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  box-shadow: var(--shadow);
+  transition: background 0.25s ease; /* smooth fade */
+}
+
+.spec:hover {
+  background: rgba(255, 255, 255, 0.3); /* lighter shade on hover */
+}
+
+  .bullet{
+    width:10px; height:10px; border-radius:999px; flex:0 0 auto;
+    background:#ff8a00;
+    box-shadow:0 0 0 4px rgba(255,255,255,.02) inset;
+  }
+  .spec .txt{font-size: clamp(14px, 1.25vw, 20px); font-weight:700}
+
+  /* Slide footer bar like “Feature x of 10” */
+  .feature-bar{
+    margin-top: 18px;
+    background: linear-gradient(90deg, #3a0f0f, #28160f);
+    border-radius:16px; padding:24px 28px; text-align:center; font-weight:700;
+    letter-spacing:.2px; box-shadow: var(--shadow);
+  }
+
+  /* RIGHT-SIDE NAV: dots + arrows */
+  .side-nav{
+    position:fixed; right:20px; top:50%; transform:translateY(-50%);
+    z-index:20; display:flex; flex-direction:column; align-items:center; gap:14px;
+    user-select:none;
+  }
+  .dot{
+    width:10px; height:10px; border-radius:999px; background:#4e5563;
+    transition: transform .22s cubic-bezier(.2,.8,.2,1), background .2s;
+    box-shadow: 0 0 0 1px rgba(255,255,255,.04) inset;
+    margin: 10px 0;
+  }
+  .dot.active{
+    background: var(--accent);
+    transform: scale(1.9);
+    box-shadow: 0 0 0 6px rgba(255,59,48,.18);
+  }
+  .nav-btn{
+    width:64px; height:64px; border-radius:999px; display:grid; place-items:center;
+    background:#23242a; color:#fff; cursor:pointer; border:none;
+    box-shadow: var(--shadow);
+    transition: transform .12s ease, filter .2s ease, background .2s ease;
+  }
+  .nav-btn:hover{transform: translateY(-1px); filter: brightness(1.05)}
+  .nav-btn.up{order:-1}
+  .nav-btn svg{width:24px; height:24px}
+  .nav-btn.accent{background:#3a1414}
+  .nav-btn.accent:hover{background:#4a1818}
+
+  /* BOTTOM LEFT: page count + progress */
+  .bottom-ui{
+    position:fixed; left:20px; bottom:20px; z-index:25;
+    display:flex; flex-direction:column; gap:8px; align-items:flex-start;
+    font-weight:800;
+  }
+  .count{font-size:14px; letter-spacing:.4px}
+  .bar{
+    width: 200px; height:7px; background:#1f232b; border-radius:999px;
+    position:relative; overflow:hidden; box-shadow: inset 0 0 0 1px rgba(255,255,255,.04);
+  }
+  .bar .fill{
+    position:absolute; inset:0 100% 0 0; background: linear-gradient(90deg, var(--progress), #f6a34a);
+    border-radius:999px; transition: inset .35s cubic-bezier(.2,.8,.2,1);
+  }
+
+  /* Slide 1 big word “FERRARI” style */
+  .hero-brand{
+    font-size: clamp(72px, 11.2vw, 150px);
+    font-weight: 900;
+    letter-spacing: 2px;
+    color: #ffb300;
+    margin: 10px 0 0;
+  }
+  .hero-sub{
+    font-size: clamp(32px, 5.6vw, 78px);
+    font-weight: 600;
+    color:#fff;
+    margin: 8px 0 18px;
+  }
+  .hero-lead{
+    font-size: clamp(16px, 1.8vw, 26px);
+    color:#d1d6de;
+    max-width: 70ch;
+  }
+
+  /* Per-slide accent bullets (to match your different colors) */
+  .slide[data-theme="orange"] .bullet{background:#ff8a00}
+  .slide[data-theme="pink"] .bullet{background:#ff4fd8}
+  .slide[data-theme="cyan"] .bullet{background:#11b5ff}
+  .slide[data-theme="purple"] .bullet{background:#a889ff}
+
+  /* Responsiveness */
+  @media (max-width: 1024px){
+    section.slide{grid-template-columns: 1fr}
+    .right{order:2}
+    .feature-bar{margin-bottom: 56px}
+    .side-nav{right:12px}
+    .nav-btn{width:56px;height:56px}
+  }
+  @media (max-width: 560px){
+    .icon{width:74px;height:74px;border-radius:18px}
+    .icon svg{width:40px;height:40px}
+    .bar{width: 160px}
+    .hero-brand{letter-spacing:1px}
+  }
+</style>
+</head>
+<body>
+
+  <!-- Side dots & arrows -->
+  <div class="side-nav" aria-label="Section navigation">
+    <button class="nav-btn up accent" id="btnUp" title="Previous">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 15l6-6 6 6"/>
+      </svg>
+    </button>
+
+    <!-- 11 dots -->
+    <div id="dots"></div>
+
+    <button class="nav-btn down accent" id="btnDown" title="Next">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M6 9l6 6 6-6"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Bottom-left progress + count -->
+  <div class="bottom-ui">
+    <div class="count"><span id="pageNow">1</span> / <span id="pageTotal">11</span></div>
+    <div class="bar"><div class="fill" id="barFill"></div></div>
+  </div>
+
+  <!-- ===== Slides ===== -->
+
+  <!-- 1. Cover -->
+  <section style="padding-left: 490px;" class="slide" data-theme="orange" id="s1">
+    <div class="left">
+      <div class="hero-brand">FERRARI</div>
+      <div class="hero-sub">SF90 STRADALE</div>
+      <p class="hero-lead">Experience the pinnacle of automotive engineering with Ferrari's most advanced supercar</p>
+      <button class="cta" id="ctaDiscover">Discover Features</button>
+    </div>
+    <div class="right"></div>
+    <a class="center-down" href="#s2" title="Scroll">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#d7dde7" stroke-width="2">
+        <path d="M6 9l6 6 6-6"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- 2. Hybrid Powertrain -->
+  <section class="slide" data-theme="orange" id="s2">
+    <div class="left">
+      <div class="icon" style="background:linear-gradient(135deg,#ff8a00,#ffd54f)">
+        <!-- lightning -->
+        <svg viewBox="0 0 24 24" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M13 2L3 14h7l-1 8 11-14h-7l1-6z"/>
+        </svg>
+      </div>
+      <h1 class="title">Hybrid<br/>Powertrain</h1>
+      <div class="subtitle">V8 Twin-Turbo + Triple Electric Motors</div>
+      <p class="desc">Revolutionary hybrid system combining a 4.0L V8 twin-turbocharged engine with three electric motors for unprecedented performance.</p>
+    </div>
+    <div class="right">
+      <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+      <div class="specs">
+        <div class="spec"><span class="bullet"></span><span class="txt">4.0L V8 Twin-Turbo</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">3 Electric Motors</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Instant Torque Delivery</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Advanced Energy Recovery</span></div>
+      </div>
+      <div class="feature-bar">Feature 1 of 10</div>
+    </div>
+  </section>
+
+  <!-- 3. 986 HP Total Power -->
+  <section class="slide" data-theme="pink" id="s3">
+    <div class="left">
+      <div class="icon" style="background:linear-gradient(135deg,#ff76d6,#ff6a8b)">
+        <!-- gauge -->
+        <svg viewBox="0 0 24 24" stroke="white" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 12a9 9 0 1 0-18 0"/>
+          <path d="M12 12l3-6"/>
+        </svg>
+      </div>
+      <h1 class="title">986 HP Total<br/>Power</h1>
+      <div class="subtitle">Maximum Power Output</div>
+      <p class="desc">Delivering an astounding 986 horsepower, making it one of the most powerful road cars ever built by Ferrari.</p>
+    </div>
+    <div class="right">
+      <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+      <div class="specs">
+        <div class="spec"><span class="bullet"></span><span class="txt">986 HP Combined</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">769 HP from V8</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">217 HP from Electric Motors</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">663 lb-ft Torque</span></div>
+      </div>
+      <div class="feature-bar">Feature 2 of 10</div>
+    </div>
+  </section>
+
+  <!-- 4. 0-62 mph in 2.5s -->
+  <section class="slide" data-theme="cyan" id="s4">
+    <div class="left">
+      <div class="icon" style="background:linear-gradient(135deg,#20c0ff,#00e0c8)">
+        <!-- rocket -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M14 4l6 6-8 8-6-6 8-8z"/>
+          <path d="M14 4l-2 6 6-2"/>
+          <path d="M9 15l-5 5"/>
+        </svg>
+      </div>
+      <h1 class="title">0–62 mph in<br/>2.5s</h1>
+      <div class="subtitle">Blistering Acceleration</div>
+      <p class="desc">Experience mind-bending acceleration that rivals Formula 1 cars, thanks to instant electric torque and AWD traction.</p>
+    </div>
+    <div class="right">
+      <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+      <div class="specs">
+        <div class="spec"><span class="bullet"></span><span class="txt">0-62 mph: 2.5s</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">0-124 mph: 6.7s</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Quarter Mile: 10.5s</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Launch Control System</span></div>
+      </div>
+      <div class="feature-bar">Feature 3 of 10</div>
+    </div>
+  </section>
+
+  <!-- 5. (You showed a similar layout – we'll keep pattern) -->
+  <section class="slide" data-theme="purple" id="s5">
+  <div class="left">
+    <div class="icon" style="background:linear-gradient(135deg,#00e676,#00c853)">
+      <!-- shield icon -->
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2l7 4v6c0 5-3.5 9.74-7 10-3.5-.26-7-5-7-10V6l7-4z" />
+      </svg>
+    </div>
+    <h1 class="title">Advanced Aerodynamics</h1>
+    <br>
+    <div class="subtitle">Active Aero Technology</div>
+    <p class="desc">
+      Sophisticated aerodynamic package with active elements that adapt to driving conditions for optimal performance.
+    </p>
+  </div>
+  <div class="right">
+    <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+    <div class="specs">
+      <div class="spec"><span class="bullet" style="background:#00e676;"></span><span class="txt">Active Front Spoiler</span></div>
+      <div class="spec"><span class="bullet" style="background:#00e676;"></span><span class="txt">Adaptive Rear Wing</span></div>
+      <div class="spec"><span class="bullet" style="background:#00e676;"></span><span class="txt">Side Skirt Dynamics</span></div>
+      <div class="spec"><span class="bullet" style="background:#00e676;"></span><span class="txt">Ground Effect Technology</span></div>
+    </div>
+    <div class="feature-bar">Feature 4 of 10</div>
+  </div>
+</section>
+
+
+
+  <!-- 6–11. Reuse your “211 mph Top Speed” layout (ditto) -->
+  <!-- Template functionally identical; change headings/specs if you want later -->
+  <section class="slide" data-theme="purple" id="s6">
+    <div class="left">
+      <div class="icon" style="background:linear-gradient(135deg,#b084ff,#8a63ff)">
+        <!-- wind -->
+        <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 8h12a3 3 0 0 0 3-3 3 3 0 0 1 3-3"/>
+          <path d="M3 16h12a3 3 0 1 1 0 6"/>
+          <path d="M3 12h18"/>
+        </svg>
+      </div>
+      <h1 class="title">211 mph Top<br/>Speed</h1>
+      <div class="subtitle">Pure Velocity</div>
+      <p class="desc">Engineered for ultimate speed with advanced aerodynamics and lightweight construction pushing boundaries.</p>
+    </div>
+    <div class="right">
+      <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+      <div class="specs">
+        <div class="spec"><span class="bullet"></span><span class="txt">Top Speed: 211 mph</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Aerodynamic Efficiency</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Active Rear Wing</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Drag Coefficient: 0.30</span></div>
+      </div>
+      <div class="feature-bar">Feature 5 of 10</div>
+    </div>
+  </section>
+
+  <section class="slide" data-theme="purple" id="s7">
+    <div class="left">
+      <div class="icon" style="background:linear-gradient(135deg,#b084ff,#8a63ff)"></div>
+
+      <h1 class="title">Carbon Fiber<br/>Excellence</h1>
+      <div class="subtitle">Ultra-Lightweight Construction</div>
+      <p class="desc">Extensive use of carbon fiber throughout the chassis and body for maximum strength and minimum weight.</p>
+    </div>
+    <div class="right">
+      <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+      <div class="specs">
+        <div class="spec"><span class="bullet"></span><span class="txt">Carbon Fiber Monocoque</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">1570 kg Dry Weight</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Optimal Weight Distribution</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Racing-Derived Materials</span></div>
+      </div>
+      <div class="feature-bar">Feature 6 of 10</div>
+    </div>
+  </section>
+
+  <section class="slide" data-theme="purple" id="s8">
+    <div class="left">
+      <div class="icon" style="background:linear-gradient(135deg,#b084ff,#8a63ff)"></div>
+      <h1 class="title">8-Speed F1<br/>DCT</h1>
+      <div class="subtitle">Dual-Clutch Transmission</div>
+      <p class="desc">Lightning-fast gear changes with F1-derived dual-clutch technology for seamless power delivery.</p>
+    </div>
+    <div class="right">
+      <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+      <div class="specs">
+        <div class="spec"><span class="bullet"></span><span class="txt">8-Speed DCT</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">150ms Shift Times</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Multiple Drive Modes</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Rev Matching Technology</span></div>
+      </div>
+      <div class="feature-bar">Feature 7 of 10</div>
+    </div>
+  </section>
+
+  <section class="slide" data-theme="purple" id="s9">
+    <div class="left">
+      <div class="icon" style="background:linear-gradient(135deg,#b084ff,#8a63ff)"></div>
+      <h1 class="title">eAWD System</h1>
+      <div class="subtitle">Electric All-Wheel Drive</div>
+      <p class="desc">Intelligent all-wheel drive powered by electric motors providing precise traction control and handling.</p>
+    </div>
+    <div class="right">
+      <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+      <div class="specs">
+        <div class="spec"><span class="bullet"></span><span class="txt">Front Axle Electric Motors</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Rear Axle Integration</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Torque Vectoring</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Dynamic Stability Control</span></div>
+      </div>
+      <div class="feature-bar">Feature 8 of 10</div>
+    </div>
+  </section>
+
+  <section class="slide" data-theme="purple" id="s10">
+    <div class="left">
+      <div class="icon" style="background:linear-gradient(135deg,#b084ff,#8a63ff)"></div>
+      <h1 class="title">Ferrari<br/>Dynamic<br>Enhancer</h1>
+      <div class="subtitle">Advanced Driver Systems</div>
+      <p class="desc">Cutting-edge electronic systems that enhance performance while maintaining the pure Ferrari driving experience.</p>
+    </div>
+    <div class="right">
+      <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+      <div class="specs">
+        <div class="spec"><span class="bullet"></span><span class="txt">Side Slip Control</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Ferrari Traction Control</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">E-Diff3 Electronic Differential</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Race Mode Settings</span></div>
+      </div>
+      <div class="feature-bar">Feature 9 of 10</div>
+    </div>
+  </section>
+
+  <section class="slide" data-theme="purple" id="s11">
+    <div class="left">
+      <div class="icon" style="background:linear-gradient(135deg,#b084ff,#8a63ff)"></div>
+      <h1 class="title">Luxury<br/>Cockpit</h1>
+      <div class="subtitle">Digital Excellence</div>
+      <p class="desc">State-of-the-art interior featuring advanced digital displays, premium materials, and intuitive controls.</p>
+    </div>
+    <div class="right">
+      <h2 class="subtitle" style="margin-top:6px">Key Specifications</h2>
+      <div class="specs">
+        <div class="spec"><span class="bullet"></span><span class="txt">16-inch Curved Display</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Digital Instrument Cluster</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Premium Alcantara</span></div>
+        <div class="spec"><span class="bullet"></span><span class="txt">Carbon Fiber Accents</span></div>
+      </div>
+      <div class="feature-bar">Feature 10 of 10</div>
+    </div>
+  </section>
+
+<script>
+  // ----- Build dots -----
+  const total = 11;
+  const dotsWrap = document.getElementById('dots');
+  const dots = [];
+  for(let i=0;i<total;i++){
+    const d = document.createElement('div');
+    d.className = 'dot';
+    d.title = `Go to ${i+1}`;
+    d.addEventListener('click', () => document.getElementById(`s${i+1}`).scrollIntoView({behavior:'smooth'}));
+    dotsWrap.appendChild(d);
+    dots.push(d);
+  }
+
+  // ----- Helpers / UI refs -----
+  const sections = [...document.querySelectorAll('section.slide')];
+  const pageNow = document.getElementById('pageNow');
+  const pageTotal = document.getElementById('pageTotal');
+  const barFill = document.getElementById('barFill');
+  pageTotal.textContent = total;
+
+  // Up/Down buttons
+  const btnUp = document.getElementById('btnUp');
+  const btnDown = document.getElementById('btnDown');
+  const goTo = (idx) => sections[Math.max(0, Math.min(total-1, idx))].scrollIntoView({behavior:'smooth'});
+
+  btnUp.addEventListener('click', () => {
+    const idx = currentIndex();
+    goTo(idx-1);
+  });
+  btnDown.addEventListener('click', () => {
+    const idx = currentIndex();
+    goTo(idx+1);
+  });
+
+  // Keyboard navigation
+  window.addEventListener('keydown', (e)=>{
+    if (['ArrowDown','PageDown',' '].includes(e.key)) { e.preventDefault(); goTo(currentIndex()+1); }
+    if (['ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); goTo(currentIndex()-1); }
+    if (e.key === 'Home') { e.preventDefault(); goTo(0); }
+    if (e.key === 'End') { e.preventDefault(); goTo(total-1); }
+  });
+
+  // CTA -> go to slide 2
+  document.getElementById('ctaDiscover')?.addEventListener('click', (e)=>{
+    e.preventDefault();
+    document.getElementById('s2').scrollIntoView({behavior:'smooth'});
+  });
+
+  // Track active section with IntersectionObserver
+  let active = 0;
+  const io = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        const idx = sections.indexOf(entry.target);
+        setActive(idx);
+      }
+    });
+  }, {threshold: 0.55});
+
+  sections.forEach(sec=>io.observe(sec));
+
+  function setActive(idx){
+    active = idx;
+    // Dots
+    dots.forEach((d,i)=> d.classList.toggle('active', i===idx));
+    // Count
+    pageNow.textContent = idx+1;
+    // Progress fill (bottom-left)
+    const pct = (idx)/(total-1); // 0..1
+    barFill.style.inset = `0 ${Math.max(0, 100-pct*100)}% 0 0`;
+  }
+
+  function currentIndex(){
+    // Find nearest visible by top distance
+    const y = window.scrollY, h = window.innerHeight;
+    let idx = active;
+    sections.forEach((s,i)=>{
+      const b = s.getBoundingClientRect();
+      const dist = Math.abs(b.top);
+      if (dist < Math.abs(sections[idx].getBoundingClientRect().top)) idx = i;
+    });
+    return idx;
+  }
+
+  // Initialize on load (ensure correct dot/progress if not at top)
+  window.addEventListener('load', ()=> setActive(currentIndex()));
+  window.addEventListener('resize', ()=> setActive(currentIndex()));
+</script>
+</body>
+</html>

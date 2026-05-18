@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <meta charset="UTF-8">
+  <title>Ferrari SF90 Stradale</title>
+  <link rel="stylesheet" href="Ferrari SF90 Stradale.css">
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="hero">
+    <div class="overlay"></div>
+    <div class="content">
+      <h1>FERRARI</h1>
+      <div class="line"></div>
+      <h2>SF90 STRADALE</h2>
+      <p>The pinnacle of Ferrari innovation. 1000 HP of pure Italian engineering excellence.</p>
+      <div class="buttons">
+        <button class="btn btn-red">Select Your SF90</button>
+        <a href="Features of Ferrari SF90 Stradale.html"><button class="btn btn-white">Features of FERRARI SF90 STRADALE</button></a>
+      </div>
+    </div>
+    <div class="arrow-down">&#8595;</div>
+  </div>
+
+  <div class="technical" id="tech-section">
+    <h2>Technical Excellence</h2>
+    <div class="line"></div>
+    <p>Revolutionary hybrid technology meets legendary Ferrari performance</p>
+    <div class="specs">
+      <div class="card">
+        <div class="card-icon">⚡</div>
+        <div class="card-title">TOTAL POWER</div>
+        <div class="card-value">1000 <span class="red-text">HP</span></div>
+        <div class="card-subtext">Combined hybrid power output</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">⏱️</div>
+        <div class="card-title">0-100 KM/H</div>
+        <div class="card-value">2.5 <span class="red-text">SEC</span></div>
+        <div class="card-subtext">Lightning-fast acceleration</div>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏎️</div>
+        <div class="card-title">TOP SPEED</div>
+        <div class="card-value">340 <span class="red-text">KM/H</span></div>
+        <div class="card-subtext">Maximum velocity achieved</div>
+      </div>
+      <div class="card glow-card" id="glow-card">
+        <div class="card-icon">⛽</div>
+        <div class="card-title">ELECTRIC RANGE</div>
+        <div class="card-value">25 <span class="red-text">KM</span></div>
+        <div class="card-subtext">Pure electric driving mode</div>
+      </div>
+    </div>
+  </div>
+
+
+<section class="innovation" id="innovation">
+  <h2>Innovation Redefined</h2>
+  <div class="line-colored"></div>
+  <p>Every detail engineered for perfection, every innovation designed for emotion</p>
+
+  <div class="cards">
+
+    <div class="card-block">
+      <div class="image-container">
+        <img src="Advanced Aerodynamics.jpeg" alt="Advanced Aerodynamics" />
+      </div>
+      <div class="card-info">
+        <h3>Advanced Aerodynamics</h3>
+        <p>Active aerodynamic system with movable elements that optimize downforce and reduce drag dynamically.</p>
+      </div>
+    </div>
+
+  
+    <div class="card-block">
+      <div class="image-container">
+        <img src="Hybrid Technology.jpeg" alt="Hybrid Technology" />
+      </div>
+      <div class="card-info">
+        <h3>Hybrid Technology</h3>
+        <p>Revolutionary hybrid powertrain combining V8 engine with three electric motors for unmatched performance.</p>
+      </div>
+    </div>
+
+    <div class="card-block">
+      <div class="image-container">
+        <img src="Digital Interface.jpeg" alt="Advanced Aerodynamics" />
+      </div>
+      <div class="card-info">
+        <h3>Digital Interface</h3>
+        <p>State-of-the-art digital cockpit with customizable displays and intuitive touch controls.</p>
+      </div>
+    </div>
+
+    <div class="card-block">
+      <div class="image-container">
+        <img src="Racing Heritage.jpeg" alt="Advanced Aerodynamics" />
+      </div>
+      <div class="card-info">
+        <h3>Racing Heritage</h3>
+        <p>Direct technology transfer from Formula 1, bringing championship-winning innovations to the road.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="color-selector-container">
+
+  <div class="car-display">
+    <img id="carImage" src="Rosso Corsa FERRARI  SF90 STRADALE.png" alt="Ferrari" />
+  </div>
+
+  
+  <div class="color-options">
+    <h3><span class="dot"></span> Available Colors</h3>
+    <div class="colors-grid">
+      <div class="color-box selected" data-color="red" onclick="selectColor(this)">
+        <div class="color-circle" style="background: red;">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="color-text">
+          <strong>Rosso Corsa</strong>
+          <div>The iconic Ferrari racing red</div>
+        </div>
+      </div>
+
+      <div class="color-box" data-color="black" onclick="selectColor(this)">
+        <div class="color-circle" style="background: #1b1b1b;">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="color-text">
+          <strong>Nero Daytona</strong>
+          <div>Sophisticated matte black finish</div>
+        </div>
+      </div>
+
+      <div class="color-box" data-color="white" onclick="selectColor(this)">
+        <div class="color-circle" style="background: white; border: 1px solid #ccc;">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="color-text">
+          <strong>Bianco Avus</strong>
+          <div>Pure pearl white elegance</div>
+        </div>
+      </div>
+
+      <div class="color-box" data-color="silver" onclick="selectColor(this)">
+        <div class="color-circle" style="background: silver;">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="color-text">
+          <strong>Grigio Silverstone</strong>
+          <div>Metallic silver sophistication</div>
+        </div>
+      </div>
+
+      <div class="color-box" data-color="blue" onclick="selectColor(this)">
+        <div class="color-circle" style="background: #102f72;">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="color-text">
+          <strong>Blu Tour de France</strong>
+          <div>Deep racing blue heritage</div>
+        </div>
+      </div>
+
+      <div class="color-box" data-color="yellow" onclick="selectColor(this)">
+        <div class="color-circle" style="background: #f9d600;">
+          <i class="fas fa-check"></i>
+        </div>
+        <div class="color-text">
+          <strong>Giallo Modena</strong>
+          <div>Classic Ferrari yellow</div>
+        </div>
+      </div>
+      <a href="loading.html"><button class="btn btn-red">BOOK NOW</button></a>
+      <button class="btn btn-red">$525,000 USD</button>
+    </div>
+  </div>
+  <style>
+    @import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css');
+
+body {
+  background: #0b0d13;
+  font-family: 'Arial', sans-serif;
+  color: white;
+  margin: 0;
+  padding: 40px;
+}
+.color-selector-container {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.car-display {
+  background: #1a2232;
+  border-radius: 20px;
+  padding: 20px;
+  width: 50%;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.car-display img {
+  width: 100%;
+  border-radius: 20px;
+}
+
+.color-options {
+  background: #1a2232;
+  border-radius: 20px;
+  padding: 30px;
+  width: 50%;
+  box-shadow: 0 0 20px rgba(0,0,0,0.4);
+}
+
+.color-options h3 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.dot {
+  height: 10px;
+  width: 10px;
+  background-color: red;
+  border-radius: 50%;
+  display: inline-block;
+  margin-right: 10px;
+}
+
+.colors-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.color-box {
+  display: flex;
+  gap: 15px;
+  padding: 15px;
+  background-color: #131b29;
+  border-radius: 15px;
+  border: 2px solid #2d3444;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.color-box.selected {
+  border: 2px solid white;
+  background-color: #1f2a3a;
+}
+
+.color-circle {
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 14px;
+  color: transparent;
+  position: relative;
+}
+
+.color-circle i {
+  display: none;
+  font-size: 16px;
+}
+
+.color-box.selected .color-circle i {
+  display: block;
+  color: white;
+}
+
+
+.color-box[data-color="white"].selected .color-circle i {
+  color: black;
+}
+
+  </style>
+</div>
+
+<footer class="ferrari-footer">
+  <div class="footer-content">
+    <div class="footer-left">
+      <h2 class="brand">FERRARI</h2>
+      <p>Since 1947, Ferrari has been synonymous with excellence, innovation, and the relentless pursuit of perfection. The SF90 Stradale represents the pinnacle of our engineering heritage.</p>
+      <div class="social-icons">
+        <i class="fab fa-facebook-f"></i>
+        <i class="fab fa-instagram"></i>
+        <i class="fab fa-twitter"></i>
+        <i class="fab fa-youtube"></i>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© 2025 TechMobality All rights reserved.</p>
+    <p>Designed with passion</p>
+  </div>
+</footer>
+
+<script src="Ferrari SF90 Stradale.js"></script>
+
+</body>
+</html>
+
+    <style>
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  margin: 0;
+  padding: 0;
+  color: #fff;
+  overflow-x: hidden;
+}
+    </style>

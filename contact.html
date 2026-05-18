@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Contact Us - TechMobality</title>
+</head>
+
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    line-height: 1.6;
+    background: #f5f5f5;
+    color: #333;
+}
+
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 20px;
+}
+
+.header {
+    background: #004080;
+    color: white;
+    padding: 20px 0;
+}
+
+.header h1 {
+    margin-bottom: 10px;
+}
+
+.header nav a {
+    color: white;
+    margin-right: 15px;
+    text-decoration: none;
+}
+
+.header nav a.active {
+    text-decoration: underline;
+}
+
+.main h2 {
+    margin-bottom: 10px;
+}
+
+.contact-content {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 40px;
+    margin-top: 30px;
+}
+
+.contact-details,
+.contact-form {
+    flex: 1;
+    min-width: 300px;
+}
+
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.contact-form button {
+    background: #004080;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.contact-form button:hover {
+    background: #003366;
+}
+
+.map-container {
+    margin-top: 40px;
+}
+
+.footer {
+    background: #222;
+    color: #eee;
+    text-align: center;
+    padding: 20px 0;
+    margin-top: 40px;
+}
+
+.team-section {
+    margin-top: 60px;
+    text-align: center;
+}
+
+.team-row {
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+    margin-bottom: 40px;
+}
+
+.team-member {
+    position: relative;
+    width: 150px;
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.team-member img {
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 4px solid #004080;
+}
+
+.team-member p {
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 16px;
+}
+
+.team-member .tooltip {
+    position: absolute;
+    bottom: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #333;
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+}
+
+.team-member:hover .tooltip {
+    opacity: 1;
+}
+
+.header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    height: 100px;
+    width: auto;
+}
+</style>
+<body>
+    <header class="header">
+<div class="container">
+    <div class="header-top">
+    <h1>Your Company</h1>
+    <img src="Tech Mobality-Logo.png" alt="Tech Mobility Chandigarh" class="logo" />
+</div>
+
+    <nav>
+        <a href="TechMobality.html">Home</a>
+        <a href="contact.html" class="active">Contact</a>
+    </nav>
+</div>
+</header>
+
+<main class="main">
+    <div class="container">
+        <h2>Contact Us</h2>
+        <p>We’d love to hear from you. Reach out using the details below or send us a message directly.</p>
+
+    <div class="contact-content">
+        <div class="contact-details">
+            <h3>Company Info</h3>
+            <p><strong>Address:</strong> sector 63 Stadium Road, Chandigarh</p>
+            <p><strong>Phone:</strong> +91 7717651037</p>
+            <p><strong>Email:</strong> mayankmehan65@gmail.com</p>
+        </div>
+
+        <form id="contactForm" class="contact-form">
+    <h3>Send a Message</h3>
+    <input type="text" name="name" placeholder="Your Name" required />
+    <input type="email" name="email" id="userEmail" placeholder="Your Email" required />
+    <textarea name="message" placeholder="Your Message" required></textarea>
+    <button type="submit">Submit</button>
+</form>
+
+    </div>
+
+        <div class="map-container">
+        <h3>Our Location</h3>
+
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!..."
+            width="100%" height="300" style="border:0;"
+            allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+        </iframe>
+        </div>
+    </div>
+    </main>
+
+<div class="team-section container">
+    <h2>Management</h2>
+    <div class="team-row">
+        <div class="team-member">
+            <img src="Ferrari 1.png" alt="Boss Name" />
+            <p>Mr. Raj Sharma</p>
+            <div class="tooltip">Founder & CEO</div>
+        </div>
+    </div>
+
+    <h2>Support Team</h2>
+    <div class="team-row">
+        <div class="team-member">
+            <img src="Ferrari 1.png" alt="Staff 1" />
+            <p>Asha Verma</p>
+            <div class="tooltip">Customer Support</div>
+        </div>
+        <div class="team-member">
+            <img src="Ferrari 1.png" alt="Staff 2" />
+            <p>Ravi Singh</p>
+            <div class="tooltip">Sales Executive</div>
+        </div>
+        <div class="team-member">
+            <img src="Ferrari 1.png" alt="Staff 3" />
+            <p>Priya Mehra</p>
+            <div class="tooltip">Marketing Lead</div>
+        </div>
+    </div>
+</div>
+
+    <footer class="footer">
+    <div class="container">
+        &copy; 2025 Your Company. All rights reserved.
+    </div>
+    </footer>
+
+    <script src="contact.js"></script>
+
+</body>
+</html>

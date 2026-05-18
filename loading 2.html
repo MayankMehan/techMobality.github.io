@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Checkout Loading</title>
+<style>
+
+body {
+    margin: 0;
+    background-color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    font-family: Arial, sans-serif;
+    flex-direction: column;
+    }
+
+.loader {
+    border: 12px solid #f3f3f3;
+    border-top: 12px solid #2196f3;
+    border-radius: 50%;
+    width: 90px;
+    height: 90px;
+    animation: spin 1.5s linear infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+
+.text {
+    font-size: 18px;
+    color: #222;
+    }
+</style>
+</head>
+<body>
+    <div class="loader"></div>
+    <div class="text">Please wait for Transaction.....</div>
+
+    <script>
+
+    setTimeout(() => {
+        window.location.href = "Thank.html";
+    }, 10000);
+    </script>
+</body>
+</html>

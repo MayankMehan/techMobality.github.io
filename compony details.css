@@ -1,0 +1,104 @@
+* {margin: 0; padding: 0; box-sizing: border-box;}
+    body, html {
+    height: 100%;
+    font-family: 'Segoe UI', sans-serif;
+    background: #0b48ed;
+    color: #fbf9f9;
+    overflow-x: hidden;
+}
+
+.slider {
+    display: flex;
+    transition: transform 1s ease;
+    width: 300%;
+    height: 100vh;
+}
+
+.slide {
+    width: 100vw;
+    height: 100vh;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    background: linear-gradient(to bottom right, #0047FF, #005FE1);
+    animation: fadeIn 1s ease-in;
+}
+
+.slide h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+    color: #fbf9f9;
+}
+
+.slide p {
+    max-width: 700px;
+    text-align: center;
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+    color: #fbf9f9;
+}
+
+.company-logo {
+    width: 120px;
+    margin-bottom: 20px;
+    animation: pulse 2s infinite;
+}
+
+.ceo-photo {
+    width: 180px;
+    border-radius: 50%;
+    border: 3px solid #fbf9f9;
+    margin-bottom: 20px;
+}
+
+.map-container {
+  width: 90%;
+  max-width: 1000px;
+  height: 400px;
+  margin: 30px auto;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.3);
+  cursor: pointer;
+}
+
+
+
+.controls {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 20px;
+}
+
+.controls button {
+    background-color: transparent;
+    color: #fbf9f9;
+    border: 2px solid #fbf9f9;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    border-radius: 30px;
+    transition: background 0.3s;
+}
+
+.controls button:hover {
+    background: #fbf9f9;
+    color: #0b48ed;
+}
+
+@keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}

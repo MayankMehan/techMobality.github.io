@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Technobility | Submitted Payments</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #0047FF, #008CFF);
+      margin: 0;
+      padding: 20px;
+      color: white;
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+
+    #searchBar {
+      width: 100%;
+      max-width: 500px;
+      margin: 0 auto 30px auto;
+      display: block;
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+      transition: transform 0.3s;
+    }
+
+    .card:hover {
+      transform: scale(1.02);
+    }
+
+    .timestamp {
+      font-size: 14px;
+      color: #ccc;
+      margin-top: 10px;
+    }
+
+    #noDataMessage {
+      text-align: center;
+      font-size: 18px;
+      margin-top: 50px;
+      color: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <h1>Submitted Payment Details</h1>
+  <input type="text" id="searchBar" placeholder="Search by name, email, city, vehicle...">
+  <div id="cardsContainer"></div>
+  <p id="noDataMessage" style="display: none;">No submissions found.</p>
+
+  <script>
+    const searchBar = document.getElementById("searchBar");
+    const cardsContainer = document.getElementById("cardsContainer");
+    const noDataMessage = document.getElementById("noDataMessage");
+
+    const submissions = JSON.parse(localStorage.getItem("paymentSubmissions")) || [];
+
+    function renderCards(filtered = submissions) {
+      cardsContainer.innerHTML = "";
+      if (filtered.length === 0) {
+        noDataMessage.style.display = "block";
+        return;
+      } else {
+        noDataMessage.style.display = "none";
+      }
+
+      filtered.forEach((entry, index) => {
+        const card = document.createElement("div");
+        card.className = "card";
+        card.innerHTML = `
+          <h3>Submission #${index + 1}</h3>
+          <p><strong>Full Name:</strong> ${entry.fullName}</p>
+          <p><strong>Email:</strong> ${entry.email}</p>
+          <p><strong>Address:</strong> ${entry.address}</p>
+          <p><strong>City:</strong> ${entry.city}</p>
+          <p><strong>State:</strong> ${entry.state}</p>
+          <p><strong>Zip:</strong> ${entry.zip}</p>
+          <p><strong>Vehicle Name:</strong> ${entry.vehicle}</p>
+          <p><strong>Color:</strong> ${entry.color}</p>
+          <p><strong>Card Holder:</strong> ${entry.cardName}</p>
+          <p><strong>Card Number:</strong> ${entry.cardNumber}</p>
+          <p><strong>Exp Month/Year:</strong> ${entry.expMonth} / ${entry.expYear}</p>
+          <p><strong>CVV:</strong> ${entry.cvv}</p>
+          <div class="timestamp">Submitted on: ${entry.timestamp}</div>
+        `;
+        cardsContainer.appendChild(card);
+      });
+    }
+
+    searchBar.addEventListener("input", () => {
+      const query = searchBar.value.toLowerCase();
+      const filtered = submissions.filter(entry =>
+        entry.fullName.toLowerCase().includes(query) ||
+        entry.email.toLowerCase().includes(query) ||
+        entry.city.toLowerCase().includes(query) ||
+        entry.vehicle.toLowerCase().includes(query)
+      );
+      renderCards(filtered);
+    });
+
+    renderCards();
+  </script>
+</body>
+</html>

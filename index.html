@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMobality Nexus Evolution</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+</head>
+<body>
+
+<nav class="nav-bar">
+    <a href="compony details.html"><button class="contact-button">Company Details</button></a>
+<div class="three-dots" onclick="toggleSidePanel()">⋯</div>
+</nav>
+
+
+    <div id="sidePanel" class="side-panel">
+        <button class="sign-in-button">Log In</button>
+    </div>
+
+<script>
+    document.querySelector('#sidePanel .sign-in-button').addEventListener('click', function () {
+        window.location.href = 'userloginform.html';
+    });
+</script>
+
+
+
+    <div id="main">
+        <div data-scroll data-scroll-speed="-5" id="page1">
+            <div class="bottom-page1">
+                <h1> Easy for  <br> Purchasing Vehicles</h1>
+                <div class="bottom-page1-inner">
+                    <h4>Take Your Own Vehicle <br> and ThankYou for choosing us.</h4>
+                </div>
+            </div>
+            <video class="vid" src="https://thisismagma.com/wp-content/themes/magma/assets/home/hero/1.mp4?2" autoplay loop muted ></video>
+        </div>
+        <div id="page2">
+            <h2>Why We Made This Website</h2>
+            <h1>This is a new genration website from where users can buy any of the vehicle (Car, Bike) in online mode, as user has only to visit for verification and for vehicle.
+            </h1>
+        </div>
+        <div id="page3">
+            <canvas></canvas>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/gsap.min.js" integrity="sha512-qF6akR/fsZAB4Co1QDDnUXWnaQseLGXoniuSuSlPQK6+aWhlMZcHzkasCSlnWoe+TJuudlka1/IQ01Dnhgq95g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/ScrollTrigger.min.js" integrity="sha512-IHDCHrefnBT3vOCsvdkMvJF/MCPz/nBauQLzJkupa4Gn4tYg5a6VGyzIrjo6QAUy3We5HFOZUlkUpP0dkgE60A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="script.js"></script>
+</body>
+</html>

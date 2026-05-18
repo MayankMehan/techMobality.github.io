@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TechMobality Nexus Evolution</title>
+    <link rel="stylesheet" href="TechMobality.css">
+    <link href="https://cdn.jsdelivr.net/npm/remixicon@3.2.0/fonts/remixicon.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.css">
+</head>
+<body>
+
+    <nav class="nav-bar">
+  <button class="contact-button" onclick="redirectToIndex()">Contact Details</button>
+  <div class="three-dots" onclick="toggleSidePanel()">Book Now</div>
+</nav>
+
+  <div id="sidePanel" class="side-panel">
+  <div class="menu-box">
+    <div class="menu-item">CARS ➡</div>
+    <div class="menu-item"><a href="Maruti Suzuki cars.html">Maruti Suzuki</a></div>
+    <div class="menu-item"><a href="Hyundai cars.html">Hyundai</a></div>
+    <div class="menu-item"> <a href="Tata Motors cars.html">Tata Motors</a></div>
+    <div class="menu-item"><a href="Mahindra cars.html">Mahindra</a></div>
+    <div class="menu-item"> <a href="Kia cars.html">Kia</a></div>
+    <div class="menu-item"> <a href="Honda cars.html">Honda</a></div>
+    <div class="menu-item"> <a href="#">Renault</a></div>
+    <div class="menu-item"><a href="#">Nissan</a></div>
+    <div class="menu-item"><a href="#">Volkswagen</a></div>
+    <div class="menu-item"><a href="#">Skoda</a></div>
+    <div class="menu-item"><a href="#">MG</a></div>
+    <div class="menu-item">BIKES ➡</div>
+    <div class="menu-item"><a href="#">Hero Motocorp</a></div>
+    <div class="menu-item"><a href="#">TVS</a></div>
+    <div class="menu-item"><a href="#">Bajaj</a></div>
+    <div class="menu-item"><a href="#">Royal Enfield</a></div>
+    <div class="menu-item"><a href="#">Yamaha</a></div>
+    <div class="menu-item"><a href="#">Suzuki</a></div>
+    <div class="menu-item">Foreign Luxury Car ➡</div>
+    <div class="menu-item">BMW</div>
+    <div class="menu-item">Mercedes-Benz</div>
+    <div class="menu-item">AUDI</div>
+    <div class="menu-item">Jaguar</div>
+    <div class="menu-item">Land-Rover</div>
+    <div class="menu-item">Lexus</div>
+    <div class="menu-item">Volvo</div>
+    <div class="menu-item">Porsche</div>
+    <div class="menu-item dropdown" onclick="toggleDropdown(this)">
+      <span>Lamborghini</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="dropdown-content">
+      <a href="Lamborghini Aventador SVJ.html"><div class="submenu-item">Lamborghini Aventador SVJ</div></a>
+      <div class="submenu-item">Lamborghini Huracán STO</div>
+      <div class="submenu-item">Lamborghini Sián FKP 37</div>
+    </div>
+    <div class="menu-item dropdown" onclick="toggleDropdown(this)">
+      <span>Ferrari</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="dropdown-content">
+      <a href="Ferrari SF90 Stradale.html"><div class="submenu-item">Ferrari SF90 Stradale</div></a>
+      <div class="submenu-item">Ferrari 812 Superfast</div>
+      <div class="submenu-item">Ferrari LaFerrari</div>
+    </div>
+    <div class="menu-item dropdown" onclick="toggleDropdown(this)">
+      <span>Bugatti</span>
+      <span class="arrow">▾</span>
+    </div>
+    <div class="dropdown-content">
+      <a href="Buggati Chiron.html"><div class="submenu-item">Bugatti Chiron Super Sport 300+</div></a>
+      <div class="submenu-item">Bugatti La Voiture Noire</div>
+      <div class="submenu-item">Bugatti Veyron Super Sport</div>
+    </div>
+  </div>
+</div>
+
+    <div id="main">
+        <div data-scroll data-scroll-speed="-5" id="page1">
+            <div class="bottom-page1">
+                <h1> Easy for  <br> Purchasing Vehicles</h1>
+                <div class="bottom-page1-inner">
+                    <h4>Take Your Own Vehicle <br> and ThankYou for choosing us.</h4>
+                </div>
+            </div>
+            <video class="vid" src="https://thisismagma.com/wp-content/themes/magma/assets/home/hero/1.mp4?2" autoplay loop muted ></video>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/locomotive-scroll@3.5.4/dist/locomotive-scroll.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/gsap.min.js" integrity="sha512-qF6akR/fsZAB4Co1QDDnUXWnaQseLGXoniuSuSlPQK6+aWhlMZcHzkasCSlnWoe+TJuudlka1/IQ01Dnhgq95g==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.1/ScrollTrigger.min.js" integrity="sha512-IHDCHrefnBT3vOCsvdkMvJF/MCPz/nBauQLzJkupa4Gn4tYg5a6VGyzIrjo6QAUy3We5HFOZUlkUpP0dkgE60A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+    <script src="TechMobality.js"></script>
+</body>
+</html>

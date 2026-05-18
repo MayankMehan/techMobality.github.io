@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="userloginform.css">
+  <title>Technobility Login</title>
+</head>
+<body>
+
+  <div class="login-box">
+    <h2>TechMobality Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Enter Username" required>
+      <input type="password" id="password" placeholder="Enter Password" required>
+      <div class="error" id="error-msg"></div>
+      <div class="success-message" id="success-msg"></div>
+      <button class="btn-login" type="submit">Continue</button>
+      <button class="btn-admin" type="button" onclick="switchAdmin()">Switch Admin</button>
+      <a class="create-link" href="Creataccount.html">Create an Account</a>
+    </form>
+  </div>
+
+    <script src="userloginform.js"></script>
+
+</body>
+</html>

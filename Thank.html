@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Thank You</title>
+</head>
+<style>
+    body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right,#300261,#005FE1);
+    color: #fff;
+    text-align: center;
+    padding: 100px;
+}
+
+.thank-you-container {
+    background-color: rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.2);
+    padding: 30px;
+    width: 400px;
+    margin: 0 auto;
+    backdrop-filter: blur(10px);
+}
+
+h1 {
+    color: #ffffff;
+}
+
+p {
+    color: #eeeeee;
+    margin-bottom: 20px;
+}
+
+.redirect-btn {
+    background-color: #1854fa;
+    color: white;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: background-color 0.3s;
+}
+
+.redirect-btn:hover {
+    background-color: rgb(2, 2, 232);
+}
+
+.marquee-text {
+    font-size: 18px;
+    color: #ffffff;
+    font-weight: bold;
+    padding: 10px;
+    background-color: black;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    text-align: center;
+    z-index: 1000;
+}
+.mark{
+    padding-top: 300px;
+}
+
+
+#bg-video {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    object-fit: cover;
+    z-index: -1;
+}
+
+
+
+
+</style>
+<body>
+    <video autoplay muted loop id="bg-video">
+    <source src="thank.mp4" type="video/mp4">
+</video>
+
+    <div class="thank-you-container">
+        <h1>Thank you! Your response has been successfully submitted.</h1>
+        <p>An email confirmation has been sent to you.</p>
+        <a href="#" class="redirect-btn">Go to Home Page</a>
+    </div>
+
+
+    <div class="mark">
+        <marquee behavior="scroll" direction="left" class="marquee-text">
+        Thanks for supporting our company and purchasing your favorite vehicle. We wish you a happy purchasing day. Your response will be added here. Thanks for supporting TechMobility Company.
+    </marquee>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+const homeBtn = document.querySelector(".redirect-btn");
+
+if (homeBtn) {
+    homeBtn.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.location.href = "Techmobality.html";
+    });
+}
+});
+
+    </script>
+</body>
+</html>

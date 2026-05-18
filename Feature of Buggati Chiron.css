@@ -1,0 +1,111 @@
+
+@import url("https://fonts.googleapis.com/css?family=Montserrat:400,700&display=swap");
+
+:root {
+    --header-height: 3.5rem;
+
+    --first-color: #EFD50C;
+    --text-color: #B7B7B7;
+    --bg-color: #141313;
+    --white-color: #fff;
+    --icon-color: #ED4C50;
+
+    --body-font: "Montserrat", sans-serif;
+    --big-font-size: 3rem;
+    --h2-font-size: 1.25rem;
+    --normal-font-size: 0.93rem;
+    --small-font-size: 0.75rem;
+    --smaller-font-size: 0.5rem;
+
+    --z-normal: 1;
+    --z-fixed: 100;
+}
+@media screen and (min-width: 768px) {
+:root {
+    --big-font-size: 6rem;
+    --h2-font-size: 1.5rem;
+    --normal-font-size: 1rem;
+}
+}
+
+*, ::before, ::after {
+    box-sizing: border-box;
+    padding: 0;
+    margin: 0;
+}
+
+body {
+    font-family: var(--body-font);
+    font-weight: initial;
+    background-color: var(--bg-color);
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1200px;
+    margin-inline: 1rem;
+}
+
+@media screen and (min-width: 768px) {
+body {
+    margin: 0;
+}
+
+@media screen and (min-width: 1200px) {
+.container {
+    margin-inline: auto;
+    }
+} }
+
+.slider {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+.slide-container {
+    display: flex;
+    transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+    min-width: 100%;
+    text-align: center;
+    padding: 2rem;
+    color: var(--white-color);
+}
+
+.slide img {
+    width: 300px;
+    max-width: 100%;
+    margin-bottom: 1rem;
+}
+
+.slide h2 {
+    color: var(--first-color);
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.arrow {
+    position: absolute;
+    top: 50%;
+    font-size: 2rem;
+    background: none;
+    color: var(--first-color);
+    border: none;
+    cursor: pointer;
+    z-index: 2;
+    transform: translateY(-50%);
+}
+
+.left-arrow {
+    left: 1rem;
+}
+
+.right-arrow {
+    right: 1rem;
+}

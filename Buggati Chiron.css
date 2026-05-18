@@ -1,0 +1,237 @@
+body {
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(to bottom right, #0a0f1c, #0f172a);
+      color: white;
+}
+.feature{
+      padding-top: 70px;
+}
+.feature-btn {
+      margin-left: 20px;
+      padding: 10px 20px;
+      background: linear-gradient(to right, #ff9900, #ffcc00);
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #000;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 204, 0, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.feature-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 204, 0, 0.7);
+}
+
+.Proceed {
+      margin-left: 150px;
+      padding: 10px 20px;
+      background: linear-gradient(to right, #ff9900, #ffcc00);
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      color: #000;
+      cursor: pointer;
+      box-shadow: 0 4px 15px rgba(255, 204, 0, 0.5);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.Proceed:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 204, 0, 0.7);
+}
+footer {
+      text-align: center;
+      padding: 20px;
+      background-color: #111;
+}
+
+.card {
+      background-color: #131a2a;
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+      margin-bottom: 30px;
+      padding-top: 800px;
+}
+
+.card h1 {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 30px;
+}
+
+.image-wrapper {
+      position: relative;
+      display: inline-block;
+}
+
+.price-tag {
+      position: absolute;
+      bottom: 20px;
+      right: 20px;
+      background: linear-gradient(to right, #ff8c00, #ffa500);
+      padding: 10px 15px;
+      color: white;
+      font-size: 1.2rem;
+      font-weight: bold;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(255,165,0,0.6);
+}
+
+.features {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+}
+
+.feature-box {
+      flex: 1 1 45%;
+      background-color: #0f1624;
+      border-radius: 10px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 15px;
+}
+
+.feature-box i {
+      font-size: 24px;
+      color: #2f7df3;
+}
+
+.feature-box .text {
+      display: flex;
+      flex-direction: column;
+}
+
+.feature-box .text strong {
+      font-size: 16px;
+}
+
+.feature-box .text span {
+      font-size: 14px;
+      color: #ccc;
+}
+
+.container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 30px;
+}
+
+.info-section {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 20px;
+}
+
+.info-box {
+      flex: 1 1 30%;
+      background: linear-gradient(145deg, #141b2d, #0f172a);
+      border-radius: 14px;
+      padding: 20px 25px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.4);
+}
+
+.info-box h3 {
+      margin-bottom: 15px;
+      font-size: 18px;
+      font-weight: 600;
+}
+
+.info-box p {
+      display: flex;
+      justify-content: space-between;
+      margin: 8px 0;
+      font-size: 15px;
+      color: #ddd;
+}
+
+.info-box p span {
+      font-weight: 600;
+      color: white;
+}
+
+.blue { color: #2f7df3; }
+.purple { color: #c084fc; }
+.orange { color: #fb923c; }
+
+@media (max-width: 768px) {
+      .info-box {
+      flex: 1 1 100%;
+      }
+}
+.text-shadow-box {
+      background-color: #0b1120;
+      box-shadow: 0 0 30px rgba(255, 165, 0, 0.3);
+      color: white;
+      padding: 20px;
+      border-radius: 12px;
+      width: 300px;
+      font-family: 'Segoe UI', sans-serif;
+      position: absolute;
+      top: 300px;
+      left: 100px;
+      z-index: 10;
+}
+h1 {
+      font-size: 32px;
+      margin-bottom: 20px;
+      padding-left: 40px;
+}
+
+.car-container {
+      max-width: 800px;
+      width: 100%;
+      
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      float: right;
+}
+
+.car-container img {
+      max-width: 100%;
+      border-radius: 10px;
+      height: auto;
+      transition: all 0.3s ease-in-out;
+}
+
+.colors {
+      margin-top: 25px;
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+}
+
+.color-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      cursor: pointer;
+      border: 2px solid white;
+      transition: transform 0.2s;
+}
+
+.color-circle:hover {
+      transform: scale(1.2);
+}
+
+.color-name {
+      margin-top: 8px;
+      text-align: center;
+      font-size: 12px;
+}
+
+.color-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+}

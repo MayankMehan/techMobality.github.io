@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Create Account - Technobility</title>
+  <link rel="stylesheet" href="Creataccount.css">
+</head>
+<body>
+
+  <div class="register-box">
+    <h2>Create Account</h2>
+    <form onsubmit="return saveAccount()">
+      <input type="text" id="fullname" placeholder="Full Name" required>
+      <input type="text" id="username" placeholder="Username" required>
+      <input type="email" id="email" placeholder="Email" required>
+      <input type="tel" id="phone" placeholder="Phone Number" pattern="[0-9]{10}" required>
+      <input type="password" id="password" placeholder="Password" required>
+      <input type="password" id="confirm-password" placeholder="Confirm Password" required>
+      <div class="error" id="error-msg"></div>
+      <div class="success-message" id="success-msg"></div>
+      <button type="submit">Create Account</button>
+    </form>
+  </div>
+
+  <script src="Creataccount.js"></script>
+
+</body>
+</html>
